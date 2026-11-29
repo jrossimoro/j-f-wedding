@@ -77,8 +77,20 @@ p+p{margin-top:1em}
 .float{position:absolute;opacity:.55;pointer-events:none}
 
 /* SCHEDULE */
-.day{text-align:center;margin:44px 0 6px}
-.day:first-of-type{margin-top:30px}
+/* carousel */
+.tabs{display:inline-flex;border:1px solid var(--gold);border-radius:99px;margin:26px 0 8px;overflow:hidden}
+.tab{font:inherit;font-size:13px;letter-spacing:.2em;text-transform:uppercase;background:none;border:0;padding:9px 22px;cursor:pointer;color:var(--soft);transition:all .25s}
+.tab.on{background:var(--ink);color:var(--bg)}
+.carousel{display:flex;align-items:flex-start;transition:height .35s ease;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.carousel::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.dayrow{display:flex;align-items:center;justify-content:center;gap:18px}
+.dayrow h3{min-width:0}
+.arr{font:inherit;font-size:44px;line-height:1;width:44px;height:44px;background:none;border:0;color:var(--gold);cursor:pointer;padding:0 0 6px;transition:color .2s}
+.arr:hover{color:var(--ink)}
+.arr.ghost{visibility:hidden;cursor:default}
+@media(max-width:560px){.dayrow{gap:4px}.arr{width:32px;font-size:38px;flex:none}}
+.day{text-align:center;margin:24px 0 6px}
 .day h3{font-family:var(--script);font-weight:400;font-size:clamp(40px,7vw,56px);line-height:1}
 .day p{color:var(--soft);font-size:14px;letter-spacing:.24em;margin-top:6px}
 .steps{list-style:none;position:relative;margin-top:10px}
@@ -240,38 +252,48 @@ footer p{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(-
 <section id="schedule">
   <div class="wrap center">
     <h2 class="rv" data-i18n="sch_title">The Plan</h2>
-    <p class="kicker caps rv" data-i18n="sch_sub">The plan, in four acts</p>
-    <div class="day rv"><h3 data-i18n="day1_t">Friday 17 September</h3><p class="caps" data-i18n="day1_s">The night before</p></div>
+    <p class="kicker caps rv" data-i18n="sch_sub">Two evenings, one big celebration</p>
+    <div class="tabs rv" role="tablist">
+      <button type="button" role="tab" class="tab on" data-go="0" aria-selected="true" data-i18n="tab1">Friday 17</button>
+      <button type="button" role="tab" class="tab" data-go="1" aria-selected="false" data-i18n="tab2">Saturday 18</button>
+    </div>
+    <div class="carousel rv" id="carousel">
+      <div class="slide">
+    <div class="day"><div class="dayrow"><span class="arr ghost"></span><h3 data-i18n="day1_t">Friday 17 September</h3><button type="button" class="arr" data-go="1" aria-label="Next day">›</button></div><p class="caps" data-i18n="day1_s">The night before</p></div>
     <ol class="steps" style="text-align:left">
-      <li class="rv">
+      <li>
         <span class="t">7:00 PM</span>
         <span class="ic"><img class="pic" src="icon-cocktail.png" width="72" height="72" alt=""></span>
         <div class="txt"><h3 data-i18n="s0_t">Pre-wedding drinks</h3><p data-i18n="s0_p">Snacks and drinks at the hotel, to mingle and see each other before the big night.</p></div>
       </li>
     </ol>
-    <div class="day rv"><h3 data-i18n="day2_t">Saturday 18 September</h3><p class="caps" data-i18n="day2_s">The big day</p></div>
+      </div>
+      <div class="slide">
+    <div class="day"><div class="dayrow"><button type="button" class="arr" data-go="0" aria-label="Previous day">‹</button><h3 data-i18n="day2_t">Saturday 18 September</h3><span class="arr ghost"></span></div><p class="caps" data-i18n="day2_s">The big day</p></div>
     <ol class="steps" style="text-align:left">
-      <li class="rv">
+      <li>
         <span class="t">5:00 PM</span>
         <span class="ic"><img class="pic" src="icon-cocktail.png" width="72" height="72" alt=""></span>
         <div class="txt"><h3 data-i18n="s1_t">Welcome cocktail</h3><p data-i18n="s1_p">Arrive, grab a drink, hug everyone and warm up for the big night!</p></div>
       </li>
-      <li class="rv">
+      <li>
         <span class="t">5:30 PM</span>
         <span class="ic"><img class="pic" src="icon-rings.png" width="72" height="72" alt=""></span>
         <div class="txt"><h3 data-i18n="s2_t">Ceremony</h3><p data-i18n="s2_p">Short and sweet.</p></div>
       </li>
-      <li class="rv">
+      <li>
         <span class="t">6:30 PM</span>
         <span class="ic"><img class="pic" src="icon-dinner.png" width="72" height="72" alt=""></span>
         <div class="txt"><h3 data-i18n="s3_t">Dinner</h3><p data-i18n="s3_p">Long table with great Spanish food</p></div>
       </li>
-      <li class="rv party">
+      <li class="party">
         <span class="t">9:30 PM</span>
         <span class="ic"><img class="pic" src="icon-party.png" width="72" height="72" alt=""></span>
         <div class="txt"><h3 data-i18n="s4_t">Party!</h3><p data-i18n="s4_p">The real reason we invited you. Bring comfy shoes to dance.</p></div>
       </li>
     </ol>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -392,6 +414,7 @@ en:{
  nav_schedule:'Schedule',nav_where:'Getting there',nav_rsvp:'RSVP',nav_music:'Music',nav_faq:'FAQ',
  invite:'We would like to invite you to our wedding',
  sch_title:'The Plan',sch_sub:'Two evenings, one big celebration',
+ tab1:'Friday 17',tab2:'Saturday 18',
  day1_t:'Friday 17 September',day1_s:'The night before',day2_t:'Saturday 18 September',day2_s:'The big day',
  s0_t:'Pre-wedding drinks',s0_p:'Snacks and drinks at the hotel, to mingle and see each other before the big night.',
  s1_t:'Welcome cocktail',s1_p:"Arrive, grab a drink, hug everyone and warm up for the big night!",
@@ -426,6 +449,7 @@ es:{
  nav_schedule:'Programa',nav_where:'Cómo llegar',nav_rsvp:'Confirmar',nav_music:'Música',nav_faq:'Preguntas',
  invite:'Queremos invitarte a nuestra boda',
  sch_title:'El plan',sch_sub:'Dos noches, una gran celebración',
+ tab1:'Viernes 17',tab2:'Sábado 18',
  day1_t:'Viernes 17 de septiembre',day1_s:'La noche anterior',day2_t:'Sábado 18 de septiembre',day2_s:'El gran día',
  s0_t:'Copas pre-boda',s0_p:'Snacks y bebidas en el hotel para charlar y vernos antes de la gran noche.',
  s1_t:'Cóctel de bienvenida',s1_p:'Llegas, te sirves algo de beber y te preparas para la gran noche',
@@ -481,6 +505,25 @@ document.getElementById('lang').addEventListener('click',()=>{
   try{ localStorage.setItem('lang',lang); }catch(e){}
   applyLang();
 });
+
+/* ========= SCHEDULE CAROUSEL ========= */
+(function(){
+  const car=document.getElementById('carousel'); if(!car) return;
+  const tabs=[...document.querySelectorAll('.tab')];
+  const go=i=>car.scrollTo({left:i*car.clientWidth,behavior:'smooth'});
+  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+  const slides=[...car.children];
+  const idx=()=>Math.round(car.scrollLeft/car.clientWidth);
+  const fit=()=>{ car.style.height=slides[idx()].offsetHeight+'px'; };
+  if('ResizeObserver' in window){ const ro=new ResizeObserver(fit); slides.forEach(sl=>ro.observe(sl)); }
+  window.addEventListener('resize',()=>{ car.scrollTo({left:idx()*car.clientWidth}); fit(); });
+  fit();
+  let raf;
+  car.addEventListener('scroll',()=>{ cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{
+    const i=idx(); fit();
+    tabs.forEach((t,k)=>{ t.classList.toggle('on',k===i); t.setAttribute('aria-selected',k===i); });
+  });});
+})();
 
 /* ========= NAV ========= */
 const links=document.getElementById('links');
