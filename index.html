@@ -77,6 +77,10 @@ p+p{margin-top:1em}
 .float{position:absolute;opacity:.55;pointer-events:none}
 
 /* SCHEDULE */
+.day{text-align:center;margin:44px 0 6px}
+.day:first-of-type{margin-top:30px}
+.day h3{font-family:var(--script);font-weight:400;font-size:clamp(40px,7vw,56px);line-height:1}
+.day p{color:var(--soft);font-size:14px;letter-spacing:.24em;margin-top:6px}
 .steps{list-style:none;position:relative;margin-top:10px}
 .steps:before{content:"";position:absolute;left:143px;top:10px;bottom:10px;width:1.5px;background:var(--gold);opacity:.6}
 .steps li{display:grid;grid-template-columns:90px 72px 1fr;gap:0 18px;align-items:center;padding:20px 0;position:relative}
@@ -237,6 +241,15 @@ footer p{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(-
   <div class="wrap center">
     <h2 class="rv" data-i18n="sch_title">The Plan</h2>
     <p class="kicker caps rv" data-i18n="sch_sub">The plan, in four acts</p>
+    <div class="day rv"><h3 data-i18n="day1_t">Friday 17 September</h3><p class="caps" data-i18n="day1_s">The night before</p></div>
+    <ol class="steps" style="text-align:left">
+      <li class="rv">
+        <span class="t">7:00 PM</span>
+        <span class="ic"><img class="pic" src="icon-cocktail.png" width="72" height="72" alt=""></span>
+        <div class="txt"><h3 data-i18n="s0_t">Pre-wedding drinks</h3><p data-i18n="s0_p">Snacks and drinks at the hotel, to mingle and see each other before the big night. From 7 PM onwards.</p></div>
+      </li>
+    </ol>
+    <div class="day rv"><h3 data-i18n="day2_t">Saturday 18 September</h3><p class="caps" data-i18n="day2_s">The big day</p></div>
     <ol class="steps" style="text-align:left">
       <li class="rv">
         <span class="t">5:00 PM</span>
@@ -378,7 +391,9 @@ const I18N = {
 en:{
  nav_schedule:'Schedule',nav_where:'Getting there',nav_rsvp:'RSVP',nav_music:'Music',nav_faq:'FAQ',
  invite:'We would like to invite you to our wedding',
- sch_title:'The Plan',sch_sub:'The plan, in four acts',
+ sch_title:'The Plan',sch_sub:'Two evenings, one big celebration',
+ day1_t:'Friday 17 September',day1_s:'The night before',day2_t:'Saturday 18 September',day2_s:'The big day',
+ s0_t:'Pre-wedding drinks',s0_p:'Snacks and drinks at the hotel, to mingle and see each other before the big night. From 7 PM onwards.',
  s1_t:'Welcome cocktail',s1_p:"Arrive, grab a drink, hug everyone you haven't seen in too long.",
  s2_t:'Ceremony',s2_p:'Short and sweet. Tissues optional, but we make no promises.',
  s3_t:'Dinner',s3_p:'Great food, a long table.',
@@ -410,7 +425,9 @@ en:{
 es:{
  nav_schedule:'Programa',nav_where:'Cómo llegar',nav_rsvp:'Confirmar',nav_music:'Música',nav_faq:'Preguntas',
  invite:'Queremos invitarte a nuestra boda',
- sch_title:'El plan',sch_sub:'El plan, en cuatro actos',
+ sch_title:'El plan',sch_sub:'Dos noches, una gran celebración',
+ day1_t:'Viernes 17 de septiembre',day1_s:'La noche anterior',day2_t:'Sábado 18 de septiembre',day2_s:'El gran día',
+ s0_t:'Copas pre-boda',s0_p:'Snacks y bebidas en el hotel para charlar y vernos antes de la gran noche. A partir de las 19:00.',
  s1_t:'Cóctel de bienvenida',s1_p:'Llegas, te sirves algo de beber y abrazas a todos los que hace demasiado que no ves.',
  s2_t:'Ceremonia',s2_p:'Corta y bonita. Los pañuelos son opcionales, pero no prometemos nada.',
  s3_t:'Cena',s3_p:'Buena comida, mesa larga.',
