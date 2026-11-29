@@ -86,7 +86,7 @@ p+p{margin-top:1em}
 .steps li{display:grid;grid-template-columns:90px 72px 1fr;gap:0 18px;align-items:center;padding:20px 0;position:relative}
 .steps .t{text-align:right;font-size:15px;letter-spacing:.15em;text-transform:uppercase;color:var(--soft)}
 .steps .ic{background:var(--bg);width:72px;height:72px;display:grid;place-items:center;border-radius:50%;position:relative;z-index:1}
-.steps .ic img{width:72px;height:72px}
+.steps .ic img{width:50px;height:50px}
 .steps h3{font-weight:500;font-size:26px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2}
 .steps p{color:var(--soft);font-size:18px;margin:0}
 .steps li.party h3{font-family:var(--script);font-weight:400;font-size:64px;letter-spacing:0;text-transform:none;line-height:.9;color:var(--ink)}
@@ -246,7 +246,7 @@ footer p{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(-
       <li class="rv">
         <span class="t">7:00 PM</span>
         <span class="ic"><img class="pic" src="icon-cocktail.png" width="72" height="72" alt=""></span>
-        <div class="txt"><h3 data-i18n="s0_t">Pre-wedding drinks</h3><p data-i18n="s0_p">Snacks and drinks at the hotel, to mingle and see each other before the big night. From 7 PM onwards.</p></div>
+        <div class="txt"><h3 data-i18n="s0_t">Pre-wedding drinks</h3><p data-i18n="s0_p">Snacks and drinks at the hotel, to mingle and see each other before the big night.</p></div>
       </li>
     </ol>
     <div class="day rv"><h3 data-i18n="day2_t">Saturday 18 September</h3><p class="caps" data-i18n="day2_s">The big day</p></div>
@@ -254,22 +254,22 @@ footer p{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(-
       <li class="rv">
         <span class="t">5:00 PM</span>
         <span class="ic"><img class="pic" src="icon-cocktail.png" width="72" height="72" alt=""></span>
-        <div class="txt"><h3 data-i18n="s1_t">Welcome cocktail</h3><p data-i18n="s1_p">Arrive, grab a drink, hug everyone you haven't seen in too long.</p></div>
+        <div class="txt"><h3 data-i18n="s1_t">Welcome cocktail</h3><p data-i18n="s1_p">Arrive, grab a drink, hug everyone and warm up for the big night!</p></div>
       </li>
       <li class="rv">
         <span class="t">5:30 PM</span>
         <span class="ic"><img class="pic" src="icon-rings.png" width="72" height="72" alt=""></span>
-        <div class="txt"><h3 data-i18n="s2_t">Ceremony</h3><p data-i18n="s2_p">Short and sweet. Tissues optional, but we make no promises.</p></div>
+        <div class="txt"><h3 data-i18n="s2_t">Ceremony</h3><p data-i18n="s2_p">Short and sweet.</p></div>
       </li>
       <li class="rv">
         <span class="t">6:30 PM</span>
         <span class="ic"><img class="pic" src="icon-dinner.png" width="72" height="72" alt=""></span>
-        <div class="txt"><h3 data-i18n="s3_t">Dinner</h3><p data-i18n="s3_p">Great food, a long table.</p></div>
+        <div class="txt"><h3 data-i18n="s3_t">Dinner</h3><p data-i18n="s3_p">Long table with great Spanish food</p></div>
       </li>
       <li class="rv party">
         <span class="t">9:30 PM</span>
         <span class="ic"><img class="pic" src="icon-party.png" width="72" height="72" alt=""></span>
-        <div class="txt"><h3 data-i18n="s4_t">Party!</h3><p data-i18n="s4_p">The real reason we invited you. Bring comfy shoes.</p></div>
+        <div class="txt"><h3 data-i18n="s4_t">Party!</h3><p data-i18n="s4_p">The real reason we invited you. Bring comfy shoes to dance.</p></div>
       </li>
     </ol>
   </div>
@@ -393,11 +393,11 @@ en:{
  invite:'We would like to invite you to our wedding',
  sch_title:'The Plan',sch_sub:'Two evenings, one big celebration',
  day1_t:'Friday 17 September',day1_s:'The night before',day2_t:'Saturday 18 September',day2_s:'The big day',
- s0_t:'Pre-wedding drinks',s0_p:'Snacks and drinks at the hotel, to mingle and see each other before the big night. From 7 PM onwards.',
- s1_t:'Welcome cocktail',s1_p:"Arrive, grab a drink, hug everyone you haven't seen in too long.",
- s2_t:'Ceremony',s2_p:'Short and sweet. Tissues optional, but we make no promises.',
- s3_t:'Dinner',s3_p:'Great food, a long table.',
- s4_t:'Party!',s4_p:'The real reason we invited you. Bring comfy shoes.',
+ s0_t:'Pre-wedding drinks',s0_p:'Snacks and drinks at the hotel, to mingle and see each other before the big night.',
+ s1_t:'Welcome cocktail',s1_p:"Arrive, grab a drink, hug everyone and warm up for the big night!",
+ s2_t:'Ceremony',s2_p:'Short and sweet.',
+ s3_t:'Dinner',s3_p:'Long table with great Spanish food.',
+ s4_t:'Party!',s4_p:'The real reason we invited you. Bring comfy shoes to dance.',
  where_title:'Getting there',where_sub:"A little trek, but we promise it's worth it",open_maps:'Open in Google Maps',
  travel_intro:'The closest airport is Alicante–Elche (ALC), about 35–40 minutes away by car. The closest town is Torrevieja.',
  tip1_t:'Public transport',tip1_p:"Buses from ALC airport only go as far as Torrevieja. From there you'll need a taxi or Uber to the hotel, and the same on the way back.",
@@ -411,8 +411,8 @@ en:{
  f_send:'Send RSVP',
  ok_yes:"Yay! We got your RSVP. We can't wait to celebrate with you.",ok_no:"Thank you for letting us know. We'll miss you!",
  err_req:'Please fill in all the names.',err_send:'Something went wrong. Please try again or write to us directly.',
- err_demo:'The form is not connected yet (add your form endpoint in CONFIG.formEndpoint).',
- music_title:'The Party Playlist',music_sub:'You pick the songs, we bring the dance floor',
+ err_demo:'Oops! The form is not connected yet (please report this to Juliana or Fernando).',
+ music_title:'The Party Playlist',music_sub:'You pick the songs for the dance floor',
  music_p:"Add the songs you can't resist to our collaborative Spotify playlist. The best ones will make the DJ's list.",music_btn:'Add songs on Spotify',
  music_ph:'The Spotify playlist will appear here once it is connected.',
  faq_title:'Good to know',faq_sub:"Questions we'd probably ask too",
@@ -427,11 +427,11 @@ es:{
  invite:'Queremos invitarte a nuestra boda',
  sch_title:'El plan',sch_sub:'Dos noches, una gran celebración',
  day1_t:'Viernes 17 de septiembre',day1_s:'La noche anterior',day2_t:'Sábado 18 de septiembre',day2_s:'El gran día',
- s0_t:'Copas pre-boda',s0_p:'Snacks y bebidas en el hotel para charlar y vernos antes de la gran noche. A partir de las 19:00.',
- s1_t:'Cóctel de bienvenida',s1_p:'Llegas, te sirves algo de beber y abrazas a todos los que hace demasiado que no ves.',
- s2_t:'Ceremonia',s2_p:'Corta y bonita. Los pañuelos son opcionales, pero no prometemos nada.',
- s3_t:'Cena',s3_p:'Buena comida, mesa larga.',
- s4_t:'¡Fiesta!',s4_p:'La verdadera razón por la que los invitamos. Traigan zapatos cómodos.',
+ s0_t:'Copas pre-boda',s0_p:'Snacks y bebidas en el hotel para charlar y vernos antes de la gran noche.',
+ s1_t:'Cóctel de bienvenida',s1_p:'Llegas, te sirves algo de beber y te preparas para la gran noche',
+ s2_t:'Ceremonia',s2_p:'Corta y bonita.',
+ s3_t:'Cena',s3_p:'Mesa larga con excelente comida Española.',
+ s4_t:'¡Fiesta!',s4_p:'La verdadera razón por la que los invitamos. Traigan zapatos cómodos para bailar.',
  where_title:'Cómo llegar',where_sub:'Hay que viajar un poquito, pero prometemos que vale la pena',open_maps:'Abrir en Google Maps',
  travel_intro:'El aeropuerto más cercano es Alicante–Elche (ALC), a unos 35–40 minutos en coche. La ciudad más cercana es Torrevieja.',
  tip1_t:'Transporte público',tip1_p:'Los autobuses desde el aeropuerto ALC solo llegan hasta Torrevieja. Desde allí necesitarán un taxi o Uber hasta el hotel, y lo mismo a la vuelta.',
@@ -445,9 +445,9 @@ es:{
  f_send:'Enviar',
  ok_yes:'¡Genial! Recibimos tu confirmación. Estamos felices de celebrar con vos.',ok_no:'Gracias por avisarnos. ¡Te vamos a extrañar!',
  err_req:'Por favor completa todos los nombres.',err_send:'Algo salió mal. Inténtalo de nuevo o escríbenos directamente.',
- err_demo:'El formulario aún no está conectado (añade tu endpoint en CONFIG.formEndpoint).',
- music_title:'La playlist de la fiesta',music_sub:'Ustedes eligen las canciones, nosotros ponemos la pista',
- music_p:'Añade las canciones a las que no puedes resistirte a nuestra playlist colaborativa de Spotify. Las mejores llegarán a la lista del DJ.',music_btn:'Añadir canciones en Spotify',
+ err_demo:'Oops! El formulario aún no está conectado (repórtalo a Juliana o Fernando).',
+ music_title:'La playlist de la fiesta',music_sub:'Ayúdennos a eligir las canciones para poner la pista',
+ music_p:'Añade las canciones que no puedes resistir bailar a nuestra playlist colaborativa de Spotify.',music_btn:'Añadir canciones en Spotify',
  music_ph:'La playlist de Spotify aparecerá aquí cuando esté conectada.',
  faq_title:'Para tener en cuenta',faq_sub:'Preguntas que seguramente nos haríamos también',
  q1:'¿Puedo ir acompañado/a?',a1:'¡Sí, puedes venir con un +1! Te pedimos por favor que lo añadas en el formulario de confirmación, indicando también si tiene alguna restricción alimentaria, para que podamos contar el total de invitados.',
