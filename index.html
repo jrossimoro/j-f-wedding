@@ -72,36 +72,37 @@ p+p{margin-top:1em}
 .btn{display:inline-block;font:inherit;font-size:14px;text-transform:uppercase;letter-spacing:.22em;text-decoration:none;color:var(--ink);background:none;border:1px solid var(--ink);padding:13px 28px;cursor:pointer;transition:all .25s;border-radius:2px}
 .btn:hover{background:var(--ink);color:var(--bg)}
 .btn.gold{border-color:var(--gold)}.btn.gold:hover{background:var(--gold);border-color:var(--gold)}
-.linklike{background:none;border:0;font:inherit;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px;cursor:pointer}
+.linklike{background:none;border:0;font:inherit;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px;cursor:pointer}
 .linklike:hover{color:var(--ink)}
 .float{position:absolute;opacity:.55;pointer-events:none}
 
 /* SCHEDULE */
 /* carousel */
-.tabs{display:inline-flex;border:1px solid var(--gold);border-radius:99px;margin:26px 0 8px;overflow:hidden}
-.tab{font:inherit;font-size:13px;letter-spacing:.2em;text-transform:uppercase;background:none;border:0;padding:9px 22px;cursor:pointer;color:var(--soft);transition:all .25s}
-.tab.on{background:var(--ink);color:var(--bg)}
-.carousel{display:flex;align-items:flex-start;transition:height .35s ease;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.tabs{display:inline-flex;gap:28px;margin:18px 0 0}
+.tab{font:inherit;font-size:13px;letter-spacing:.2em;text-transform:uppercase;background:none;border:0;border-bottom:1px solid transparent;padding:4px 2px;cursor:pointer;color:var(--soft);transition:color .2s,border-color .2s}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink);border-bottom-color:var(--gold)}
+.carousel{display:flex;align-items:flex-start;transition:height .35s ease;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .carousel::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:start;min-width:0}
 .dayrow{display:flex;align-items:center;justify-content:center;gap:18px}
 .dayrow h3{min-width:0}
-.arr{font:inherit;font-size:44px;line-height:1;width:44px;height:44px;background:none;border:0;color:var(--gold);cursor:pointer;padding:0 0 6px;transition:color .2s}
+.arr{font:inherit;font-size:30px;line-height:1;width:32px;height:32px;background:none;border:0;color:var(--gold);cursor:pointer;padding:0 0 6px;transition:color .2s}
 .arr:hover{color:var(--ink)}
 .arr.ghost{visibility:hidden;cursor:default}
-@media(max-width:560px){.dayrow{gap:4px}.arr{width:32px;font-size:38px;flex:none}}
-.day{text-align:center;margin:24px 0 6px}
-.day h3{font-family:var(--script);font-weight:400;font-size:clamp(40px,7vw,56px);line-height:1}
-.day p{color:var(--soft);font-size:14px;letter-spacing:.24em;margin-top:6px}
+@media(max-width:560px){.dayrow{gap:4px}.arr{width:26px;font-size:28px;flex:none}}
+.day{text-align:center;margin:18px 0 0}
+.day h3{font-family:var(--script);font-weight:400;font-size:clamp(28px,4.5vw,36px);line-height:1.1}
+.day p{color:var(--soft);font-size:12px;letter-spacing:.24em;margin-top:2px}
 .steps{list-style:none;position:relative;margin-top:10px}
 .steps:before{content:"";position:absolute;left:143px;top:10px;bottom:10px;width:1.5px;background:var(--gold);opacity:.6}
-.steps li{display:grid;grid-template-columns:90px 72px 1fr;gap:0 18px;align-items:center;padding:20px 0;position:relative}
+.steps li{display:grid;grid-template-columns:90px 72px 1fr;gap:0 18px;align-items:center;padding:14px 0;position:relative}
 .steps .t{text-align:right;font-size:15px;letter-spacing:.15em;text-transform:uppercase;color:var(--soft)}
 .steps .ic{background:var(--bg);width:72px;height:72px;display:grid;place-items:center;border-radius:50%;position:relative;z-index:1}
 .steps .ic img{width:50px;height:50px}
 .steps h3{font-weight:500;font-size:26px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2}
 .steps p{color:var(--soft);font-size:18px;margin:0}
-.steps li.party h3{font-family:var(--script);font-weight:400;font-size:64px;letter-spacing:0;text-transform:none;line-height:.9;color:var(--ink)}
+.steps li.party h3{font-family:var(--script);font-weight:400;font-size:35px;letter-spacing:0;text-transform:none;line-height:.9;color:var(--ink)}
 .steps li.party .ic img{animation:sway 3s ease-in-out infinite;transform-origin:50% 60%}
 @keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -252,39 +253,38 @@ footer p{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(-
 <section id="schedule">
   <div class="wrap center">
     <h2 class="rv" data-i18n="sch_title">The Plan</h2>
-    <p class="kicker caps rv" data-i18n="sch_sub">Two evenings, one big celebration</p>
     <div class="tabs rv" role="tablist">
       <button type="button" role="tab" class="tab on" data-go="0" aria-selected="true" data-i18n="tab1">Friday 17</button>
       <button type="button" role="tab" class="tab" data-go="1" aria-selected="false" data-i18n="tab2">Saturday 18</button>
     </div>
     <div class="carousel rv" id="carousel">
       <div class="slide">
-    <div class="day"><div class="dayrow"><span class="arr ghost"></span><h3 data-i18n="day1_t">Friday 17 September</h3><button type="button" class="arr" data-go="1" aria-label="Next day">›</button></div><p class="caps" data-i18n="day1_s">The night before</p></div>
+    <div class="day"><div class="dayrow"><span class="arr ghost"></span><h3 data-i18n="day1_t">The night before</h3><button type="button" class="arr" data-go="1" aria-label="Next day">›</button></div></div>
     <ol class="steps" style="text-align:left">
       <li>
         <span class="t">7:00 PM</span>
         <span class="ic"><img class="pic" src="icon-cocktail.png" width="72" height="72" alt=""></span>
-        <div class="txt"><h3 data-i18n="s0_t">Pre-wedding drinks</h3><p data-i18n="s0_p">Snacks and drinks at the hotel, to mingle and see each other before the big night.</p></div>
+        <div class="txt"><h4 data-i18n="s0_t">Pre-wedding drinks</h4><p data-i18n="s0_p">Snacks and drinks at the hotel, to mingle and see each other before the big night.</p></div>
       </li>
     </ol>
       </div>
       <div class="slide">
-    <div class="day"><div class="dayrow"><button type="button" class="arr" data-go="0" aria-label="Previous day">‹</button><h3 data-i18n="day2_t">Saturday 18 September</h3><span class="arr ghost"></span></div><p class="caps" data-i18n="day2_s">The big day</p></div>
+    <div class="day"><div class="dayrow"><button type="button" class="arr" data-go="0" aria-label="Previous day">‹</button><h3 data-i18n="day2_t">The wedding</h3><span class="arr ghost"></span></div></div>
     <ol class="steps" style="text-align:left">
       <li>
         <span class="t">5:00 PM</span>
         <span class="ic"><img class="pic" src="icon-cocktail.png" width="72" height="72" alt=""></span>
-        <div class="txt"><h3 data-i18n="s1_t">Welcome cocktail</h3><p data-i18n="s1_p">Arrive, grab a drink, hug everyone and warm up for the big night!</p></div>
+        <div class="txt"><h4 data-i18n="s1_t">Welcome cocktail</h4><p data-i18n="s1_p">Arrive, grab a drink and warm up for the big night!</p></div>
       </li>
       <li>
         <span class="t">5:30 PM</span>
         <span class="ic"><img class="pic" src="icon-rings.png" width="72" height="72" alt=""></span>
-        <div class="txt"><h3 data-i18n="s2_t">Ceremony</h3><p data-i18n="s2_p">Short and sweet.</p></div>
+        <div class="txt"><h4 data-i18n="s2_t">Ceremony</h4><p data-i18n="s2_p">Short and sweet.</p></div>
       </li>
       <li>
         <span class="t">6:30 PM</span>
         <span class="ic"><img class="pic" src="icon-dinner.png" width="72" height="72" alt=""></span>
-        <div class="txt"><h3 data-i18n="s3_t">Dinner</h3><p data-i18n="s3_p">Long table with great Spanish food</p></div>
+        <div class="txt"><h4 data-i18n="s3_t">Dinner</h4><p data-i18n="s3_p">Long table with great Spanish food</p></div>
       </li>
       <li class="party">
         <span class="t">9:30 PM</span>
@@ -306,12 +306,12 @@ footer p{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(-
     <p class="kicker caps rv" data-i18n="where_sub">A little trek, but we promise it's worth it</p>
     <div class="mapbox rv"><iframe id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map" allowfullscreen></iframe></div>
     <a class="btn gold rv" id="mapbtn" target="_blank" rel="noopener" data-i18n="open_maps">Open in Google Maps</a>
-    <p class="travel-intro rv" data-i18n="travel_intro">The closest airport is Alicante–Elche (ALC), about 35–40 minutes away by car. The closest town is Torrevieja.</p>
+    <p class="travel-intro rv" data-i18n="travel_intro">The closest airport is Alicante–Elche (ALC), about 35–40 minutes away by car. Murcia (RMU) is also an option. The closest town is Torrevieja.</p>
     <div class="tips two">
       <div class="tip rv">
         <img class="pic rv" src="icon-car.png" width="55" height="55" alt="" style="margin:0 auto 6px">
         <h4 data-i18n="tip2_t">Rent a car</h4><p data-i18n="tip2_p">Our top tip. It's the easiest way to get from the airport to the hotel, and handy if you want to explore the area.</p></div>
-      <div class="tip rv"><img class="pic rv" src="icon-school-bus.png" width="50" height="50" alt="" style="margin:0 auto 6px"><h4 data-i18n="tip1_t">Public transport</h4><p data-i18n="tip1_p">Buses from ALC airport only go as far as Torrevieja. From there you'll need a taxi or Uber to the hotel, and the same on the way back.</p>
+      <div class="tip rv"><img class="pic rv" src="icon-school-bus.png" width="50" height="50" alt="" style="margin:0 auto 6px"><h4 data-i18n="tip1_t">Public transport</h4><p data-i18n="tip1_p">Buses from the airports usually only go as far as Torrevieja. From there you'll need a taxi or Uber to the hotel, and the same on the way back.</p>
         <p class="tip-links"><a class="linklike" id="lnk-tickets" target="_blank" rel="noopener" data-i18n="lnk_tickets">Airport ⇄ Torrevieja bus tickets</a><br><a class="linklike" id="lnk-station" target="_blank" rel="noopener" data-i18n="lnk_station">Torrevieja bus station</a></p></div>
     </div>
     <div class="stay rv">
@@ -413,17 +413,17 @@ const I18N = {
 en:{
  nav_schedule:'Schedule',nav_where:'Getting there',nav_rsvp:'RSVP',nav_music:'Music',nav_faq:'FAQ',
  invite:'We would like to invite you to our wedding',
- sch_title:'The Plan',sch_sub:'Two evenings, one big celebration',
+ sch_title:'The Plan',
  tab1:'Friday 17',tab2:'Saturday 18',
- day1_t:'Friday 17 September',day1_s:'The night before',day2_t:'Saturday 18 September',day2_s:'The big day',
+ day1_t:'The night before',day2_t:'The big day',
  s0_t:'Pre-wedding drinks',s0_p:'Snacks and drinks at the hotel, to mingle and see each other before the big night.',
- s1_t:'Welcome cocktail',s1_p:"Arrive, grab a drink, hug everyone and warm up for the big night!",
+ s1_t:'Welcome cocktail',s1_p:"Arrive, grab a drink and warm up for the big night!",
  s2_t:'Ceremony',s2_p:'Short and sweet.',
  s3_t:'Dinner',s3_p:'Long table with great Spanish food.',
  s4_t:'Party!',s4_p:'The real reason we invited you. Bring comfy shoes to dance.',
  where_title:'Getting there',where_sub:"A little trek, but we promise it's worth it",open_maps:'Open in Google Maps',
- travel_intro:'The closest airport is Alicante–Elche (ALC), about 35–40 minutes away by car. The closest town is Torrevieja.',
- tip1_t:'Public transport',tip1_p:"Buses from ALC airport only go as far as Torrevieja. From there you'll need a taxi or Uber to the hotel, and the same on the way back.",
+ travel_intro:'The closest airport is Alicante–Elche (ALC), about 35–40 minutes away by car. Murcia (RMU) is also an option. The closest town is Torrevieja.',
+ tip1_t:'Public transport',tip1_p:"Buses from the airports usually only go as far as Torrevieja. From there you'll need a taxi or Uber to the hotel, and the same on the way back.",
  lnk_tickets:'Airport ⇄ Torrevieja bus tickets',lnk_station:'Torrevieja bus station',
  stay_t:'Stay with us',stay_p:"We recommend staying at the hotel for two nights, the 17th and 18th of September. Book directly on the hotel's website and use the code below to get 5% off your room.",stay_code:'Discount code',stay_btn:'Book at Hotel La Laguna',
  tip2_t:'Rent a car',tip2_p:"Our top tip. It's the easiest way to get from the airport to the hotel, and handy if you want to explore the area.",
@@ -448,17 +448,17 @@ en:{
 es:{
  nav_schedule:'Programa',nav_where:'Cómo llegar',nav_rsvp:'Confirmar',nav_music:'Música',nav_faq:'Preguntas',
  invite:'Queremos invitarte a nuestra boda',
- sch_title:'El plan',sch_sub:'Dos noches, una gran celebración',
+ sch_title:'El plan',
  tab1:'Viernes 17',tab2:'Sábado 18',
- day1_t:'Viernes 17 de septiembre',day1_s:'La noche anterior',day2_t:'Sábado 18 de septiembre',day2_s:'El gran día',
+ day1_t:'La noche anterior',day2_t:'El gran día',
  s0_t:'Copas pre-boda',s0_p:'Snacks y bebidas en el hotel para charlar y vernos antes de la gran noche.',
  s1_t:'Cóctel de bienvenida',s1_p:'Llegas, te sirves algo de beber y te preparas para la gran noche',
  s2_t:'Ceremonia',s2_p:'Corta y bonita.',
  s3_t:'Cena',s3_p:'Mesa larga con excelente comida Española.',
- s4_t:'¡Fiesta!',s4_p:'La verdadera razón por la que los invitamos. Traigan zapatos cómodos para bailar.',
+ s4_t:'Fiesta!',s4_p:'La verdadera razón por la que los invitamos. Traigan zapatos cómodos para bailar.',
  where_title:'Cómo llegar',where_sub:'Hay que viajar un poquito, pero prometemos que vale la pena',open_maps:'Abrir en Google Maps',
- travel_intro:'El aeropuerto más cercano es Alicante–Elche (ALC), a unos 35–40 minutos en coche. La ciudad más cercana es Torrevieja.',
- tip1_t:'Transporte público',tip1_p:'Los autobuses desde el aeropuerto ALC solo llegan hasta Torrevieja. Desde allí necesitarán un taxi o Uber hasta el hotel, y lo mismo a la vuelta.',
+ travel_intro:'El aeropuerto más cercano es Alicante–Elche (ALC), a unos 35–40 minutos en coche. El de Murcia (RMU) también es una opción. La ciudad más cercana es Torrevieja.',
+ tip1_t:'Transporte público',tip1_p:'Los autobuses desde los aeropuertos suelen solo llegar hasta Torrevieja. Desde allí necesitarán un taxi o Uber hasta el hotel, y lo mismo a la vuelta.',
  lnk_tickets:'Billetes de bus aeropuerto ⇄ Torrevieja',lnk_station:'Estación de autobuses de Torrevieja',
  stay_t:'Quédense con nosotros',stay_p:'Les recomendamos alojarse en el hotel dos noches, el 17 y el 18 de septiembre. Reserven directamente en la web del hotel y usen el código de abajo para obtener un 5% de descuento en la habitación.',stay_code:'Código de descuento',stay_btn:'Reservar en Hotel La Laguna',
  tip2_t:'Alquilen un coche',tip2_p:'Nuestro mejor consejo. Es la forma más fácil de ir del aeropuerto al hotel, y muy útil si quieren recorrer la zona.',
